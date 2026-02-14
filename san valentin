@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ff9ecf, #ffc3e6);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: white;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        margin-top: 60px;
+        font-size: 2.5em;
+        padding: 0 20px;
+    }
+
+    .carta {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        font-size: 1.1em;
+        line-height: 1.7;
+    }
+
+    .buttons {
+        margin-top: 30px;
+        position: relative;
+        height: 200px;
+    }
+
+    button {
+        font-size: 1.3em;
+        padding: 15px 35px;
+        margin: 20px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yes {
+        background-color: #ff4d88;
+        color: white;
+    }
+
+    #yes:hover {
+        background-color: #ff1a66;
+        transform: scale(1.1);
+    }
+
+    #no {
+        background-color: white;
+        color: #ff4d88;
+        position: absolute;
+    }
+
+    .hidden-message {
+        display: none;
+        margin-top: 30px;
+        font-size: 1.8em;
+        animation: aparecer 0.8s ease-in-out;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Corazones */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 24px;
+        animation: floatUp 4s linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) scale(1.5);
+            opacity: 0;
+        }
+    }
+
+    iframe {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>¿Quieres ser mi San Valentín, Alemán? 💖</h1>
+
+<div class="carta">
+    Aleman… ✨<br><br>
+     Le haz dado color y alegría a mi vida, momentos emocionantes y aprendizajes nuevos. 
+     Al ver tus ojos me siento como si estuviera flotando en otro universo, y cuando beso
+     tus labios siento qye todo es perfecto🎶💫  
+    <br><br>
+    Hoy quiero preguntarte algo simple pero sincero…  
+    ¿Te gustaría ser mi San Valentín? 💌💕
+</div>
+
+<div class="buttons">
+    <button id="yes">¡Sí! 💘</button>
+    <button id="no">No 😢</button>
+</div>
+
+<div class="hidden-message" id="message">
+    Sabía que el destino estaba de mi lado 💕✨  
+    Gracias por hacerme tan feliz, Aleman 🥰
+</div>
+
+<!-- Música -->
+<iframe id="music" src="" allow="autoplay"></iframe>
+
+<script>
+const noButton = document.getElementById("no");
+const yesButton = document.getElementById("yes");
+const message = document.getElementById("message");
+const music = document.getElementById("music");
+
+// Botón que se mueve
+noButton.addEventListener("mouseover", function() {
+    const maxX = window.innerWidth - noButton.offsetWidth;
+    const maxY = window.innerHeight - noButton.offsetHeight;
+
+    noButton.style.left = Math.random() * maxX + "px";
+    noButton.style.top = Math.random() * maxY + "px";
+});
+
+// Crear corazones
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 4000);
+}
+
+// Cuando dice que sí
+yesButton.addEventListener("click", function() {
+    message.style.display = "block";
+
+    // Música (pon aquí el ID real del video)
+    const videoID = "VIDEO_ID_AQUI";
+    music.src = `https://www.youtube.com/embed/${videoID}?autoplay=1&loop=1&playlist=${videoID}`;
+
+    // Lanzar muchos corazones
+    setInterval(createHeart, 300);
+});
+</script>
+
+</body>
+</html>
